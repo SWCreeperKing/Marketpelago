@@ -16,7 +16,6 @@ public static class CompleteShelf
         if (!complete) return;
         var state = global::Core.DATA.CallPrivateMethod<object>("CreateShelfSlotGameInfoState", __instance);
         if (!state.GetPublicProperty<bool>("IsFilled")) return;
-        Core.Log.Msg($"Send Complete [{MarketClient.ItemIdToNameMap[propObject.LayoutId]}]");
         MarketClient.SendLocation(MarketClient.ItemIdToNameMap[propObject.LayoutId]);
     }
 }
