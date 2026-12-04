@@ -89,24 +89,9 @@ public static class MarketClient
                     var container = ContainerItemMap[$"{id}-{Core.Scene}"];
                     var active = ItemsUnlocked.Contains(container);
 
-                    foreach (var child in item.gameObject.GetChildren())
-                    {
-                        child.SetActive(active);
-                    }
-                    foreach (var renderer in item.gameObject.GetComponents<Renderer>())
-                    {
-                        renderer.enabled = active;
-                    }
-                    foreach (var collider in item.gameObject.GetComponents<Collider>())
-                    {
-                        collider.enabled = active;
-                    }
-                    
-                    // item.gameObject.GetComponent<Renderer>()?.enabled = active;
-                    // item.gameObject.GetComponent<MeshRenderer>()?.enabled = active;
-                    // item.gameObject.GetComponent<Collider>()?.enabled = active;
-                    // item.gameObject.GetComponent<MeshCollider>()?.enabled = active;
-                    // item.gameObject.SetActive(active);
+                    foreach (var child in item.gameObject.GetChildren()) child.SetActive(active);
+                    foreach (var renderer in item.gameObject.GetComponents<Renderer>()) renderer.enabled = active;
+                    foreach (var collider in item.gameObject.GetComponents<Collider>()) collider.enabled = active;
                 }
                 catch (Exception e) { Core.Log.Error(e); }
             }

@@ -14,14 +14,6 @@ public class Core : MelonMod
 {
     // player data: CommonData -> UserData
     // money grant from userdata ->TryGrantCorrectPlacementGold
-    
-    // Shelf
-    // PropObject
-    // Player
-    // SuperMarketSceneManager
-
-    // Player.GetPreLookPropName;
-    // public static DataManager DataManager = ShopCore.Instance is null ? ShopCore.DATA : null;
     public const string DataFolder = "Mods/SW_CreeperKing.Marketpelago/Data";
     public static APGui APGui = new();
     public static MelonLogger.Instance Log;
@@ -30,8 +22,7 @@ public class Core : MelonMod
     public override void OnInitializeMelon()
     {
         Log = LoggerInstance;
-        // InventoryView.GetPropLabel();
-
+        
         HarmonySetup.Init(MelonAssembly.Assembly, HarmonyInstance);
 
         MarketClient.ItemIdToNameMap = File.ReadAllLines($"{DataFolder}/itemmap.txt").Select(line => line.Split('|'))
@@ -78,14 +69,13 @@ public class Core : MelonMod
             MenuObj2k.SetActive(MarketClient.UseMap2k);
             MenuObj9k.SetActive(MarketClient.UseMap9k);
         }
-        catch { Log.Error("Failed to hid objs"); }
+        catch { Log.Error("Failed to hide objs"); }
     }
 
     public override void OnSceneWasLoaded(int buildIndex, string sceneName)
     {
         Scene = sceneName;
         ItemPatch.RanInit = false;
-        Log.Msg($"Loaded: [{sceneName}]");
         MenuObj4k = null;
         MenuObj2k = null;
         MenuObj9k = null;
