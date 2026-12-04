@@ -22,7 +22,7 @@ public class Core : MelonMod
     public override void OnInitializeMelon()
     {
         Log = LoggerInstance;
-        
+
         HarmonySetup.Init(MelonAssembly.Assembly, HarmonyInstance);
 
         MarketClient.ItemIdToNameMap = File.ReadAllLines($"{DataFolder}/itemmap.txt").Select(line => line.Split('|'))
@@ -55,13 +55,26 @@ public class Core : MelonMod
         KeyRegistry.Update();
         MarketClient.Update();
 
+        try
+        {
+            GameObject.Find("Canvas/PauseView/Content/GameObject/System View/Scroll View/Viewport/Content/Delete/")
+                      .SetActive(false);
+        }
+        catch { }
+        try
+        {
+            GameObject.Find("Canvas/PauseView/Content/GameObject/System View/Scroll View/Viewport/Content/ReScratter/")
+                      .SetActive(false);
+        }
+        catch { }
+
         if (Scene is not "Lobby" || !MarketClient.Client.IsConnected) return;
         if (MenuObj4k is not null) return;
         try
         {
             MenuObj4k = GameObject.Find("Canvas/Data View/Content/Content/DataSlot");
             if (MenuObj4k is null) return;
-            
+
             MenuObj2k = GameObject.Find("Canvas/Data View/Content/Content/DataSlot (1)");
             MenuObj9k = GameObject.Find("Canvas/Data View/Content/Content/DataSlot (2)");
 

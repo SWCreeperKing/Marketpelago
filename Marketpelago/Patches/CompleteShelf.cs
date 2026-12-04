@@ -7,16 +7,16 @@ namespace Marketpelago.Patches;
 [PatchAll]
 public static class CompleteShelf
 {
-    [HarmonyPatch(typeof(DataManager), "RefreshShelfSlotGameInfoPresentation"), HarmonyPostfix]
-    public static void Complete(DataManager __instance, ShelfSlot shelfSlot, object state)
-    {
+    [HarmonyPatch(typeof(ShelfSlot), "CompletePlacement"), HarmonyPostfix]
+    public static void ShelfComplete(ShelfSlot __instance, PropObject propObject, ShelfSlotLayoutEntryData entry,
+        bool refreshGameInfoOnComplete)
+    { 
         if (!ItemPatch.RanInit) return;
-        object[] args = [shelfSlot, null];
-        var vis = __instance.CallPrivateMethod<bool>("TryGetShelfSlotDisplayPropId", args);
-        var id = (string)args[1];
-        if (!vis) return;
-        var complete = state.GetPublicProperty<bool>("IsFilled");
+        var complete = __instance.CallPrivateMethod<bool>("IsCorrectSectionPlacement", [propObject, entry]);
         if (!complete) return;
-        MarketClient.SendLocation(MarketClient.ItemIdToNameMap[id]);
+        var state = global::Core.DATA.CallPrivateMethod<object>("CreateShelfSlotGameInfoState", __instance);
+        if (!state.GetPublicProperty<bool>("IsFilled")) return;
+        Core.Log.Msg($"Send Complete [{MarketClient.ItemIdToNameMap[propObject.LayoutId]}]");
+        MarketClient.SendLocation(MarketClient.ItemIdToNameMap[propObject.LayoutId]);
     }
 }
